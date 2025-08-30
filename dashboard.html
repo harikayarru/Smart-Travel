@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://images.pexels.com/photos/386009/pexels-photo-386009.jpeg?cs=srgb&dl=pexels-nubikini-386009.jpg&fm=jpg') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 80px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 10px 20px;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .navbar button {
+      padding: 10px 20px;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .navbar .cart-button {
+      background-color: transparent;
+      border: none;
+    }
+
+    .navbar .budget-button {
+      background-color: #28a745;
+    }
+
+    .navbar .budget-button:hover {
+      background-color: #218838;
+    }
+
+    .navbar .logout-button {
+      background-color: #dc3545;
+    }
+
+    .navbar .logout-button:hover {
+      background-color: #c82333;
+    }
+
+    .dashboard-container {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 20px;
+      width: 90%;
+      max-width: 1100px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .dashboard-container h2 {
+      font-size: 28px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .button-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .button-item img {
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .button-item button {
+      padding: 12px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 150px;
+      transition: background-color 0.3s ease;
+    }
+
+    .button-item button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <button class="cart-button" onclick="window.location.href='{{ url_for('cart') }}'">
+      <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" alt="Cart" width="40" height="40">
+    </button>    
+    <button class="budget-button" onclick="window.location.href='{{ url_for('budget') }}'">Budget Planning</button>
+    <button class="logout-button" onclick="window.location.href='{{ url_for('logout') }}'">Logout</button>
+  </div>
+
+  <div class="dashboard-container">
+    <h2>Welcome, {{ current_user.username }}!</h2>
+
+    <div class="button-container">
+      <!-- Food Section -->
+      <div class="button-item">
+        <img src="https://t4.ftcdn.net/jpg/02/84/46/89/360_F_284468940_1bg6BwgOfjCnE3W0wkMVMVqddJgtMynE.jpg" alt="Food Image">
+        <button onclick="window.location.href='{{ url_for('food') }}'">Food</button>
+      </div>
+      <!-- Travel Section -->
+      <div class="button-item">
+        <img src="https://i.pinimg.com/736x/ec/05/db/ec05dbb5deb17a06d30ee83f7b98d3f5.jpg" alt="Travel Image">
+        <button onclick="window.location.href='{{ url_for('travel') }}'">Travel</button>
+      </div>
+      <!-- Accommodation Section -->
+      <div class="button-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5yzfIuVvIZQsm9YfsvP8OTAzHbdDCP7ANbQ&s" alt="Accommodation Image">
+        <button onclick="window.location.href='{{ url_for('accommodation') }}'">Accommodation</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
