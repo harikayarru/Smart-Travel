@@ -13,7 +13,7 @@ db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 
-API_KEY = 'AIzaSyD74oHrF_7f54-4_3N-lh-1idQ54z8ZRk0'
+API_KEY = ' '
 API_URL = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={API_KEY}'
 
 # Database Models
@@ -468,4 +468,5 @@ def parse_budget_results(response):
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
+
     app.run(debug=True)
